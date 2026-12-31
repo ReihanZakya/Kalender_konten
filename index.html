@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f7fb" />
+  <title>KontenKu — Kalender Konten 7 Hari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="KontenKu beranda">
+      <span class="brand-mark">✳</span><span>konten<span class="brand-accent">ku</span></span>
+    </a>
+    <span class="top-note"><span class="status-dot"></span> Content planner sederhana</span>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="eyebrow"><span>✦</span> IDE KONTEN TANPA RIBET</div>
+      <h1>Seminggu penuh ide.<br><span>Gak perlu bingung lagi.</span></h1>
+      <p class="hero-copy">Tentukan topik dan platform pilihanmu. Susun kalender konten 7 hari dalam beberapa detik.</p>
+    </section>
+
+    <section class="generator panel" aria-labelledby="form-title">
+      <div class="section-heading">
+        <div>
+          <p class="step-label">MULAI DI SINI</p>
+          <h2 id="form-title">Ceritakan rencana kontenmu</h2>
+        </div>
+        <span class="step-number">01 / 02</span>
+      </div>
+
+      <form id="content-form">
+        <label for="topic" class="field-label">Topik atau bidang konten</label>
+        <input id="topic" name="topic" type="text" maxlength="100" placeholder="Contoh: tips bisnis online untuk pemula" required />
+        <p class="field-hint">Tulis topik yang spesifik agar ide yang muncul lebih relevan.</p>
+
+        <div class="platform-heading">
+          <label class="field-label">Pilih platform</label>
+          <span class="field-hint">Bisa pilih lebih dari satu</span>
+        </div>
+        <div class="platform-grid" id="platforms">
+          <label class="platform-option selected"><input type="checkbox" value="Instagram" checked><span class="platform-icon instagram">◎</span><span>Instagram</span><span class="check">✓</span></label>
+          <label class="platform-option"><input type="checkbox" value="TikTok"><span class="platform-icon tiktok">♪</span><span>TikTok</span><span class="check">✓</span></label>
+          <label class="platform-option"><input type="checkbox" value="YouTube"><span class="platform-icon youtube">▶</span><span>YouTube</span><span class="check">✓</span></label>
+          <label class="platform-option"><input type="checkbox" value="Facebook"><span class="platform-icon facebook">f</span><span>Facebook</span><span class="check">✓</span></label>
+          <label class="platform-option"><input type="checkbox" value="LinkedIn"><span class="platform-icon linkedin">in</span><span>LinkedIn</span><span class="check">✓</span></label>
+        </div>
+        <p class="validation" id="validation" role="alert"></p>
+        <button class="primary-button" type="submit"><span>✦</span> Buat kalender konten <span class="button-arrow">→</span></button>
+      </form>
+    </section>
+
+    <section class="results hidden" id="results" aria-live="polite">
+      <div class="results-heading">
+        <div>
+          <p class="step-label">RENCANA MINGGU INI</p>
+          <h2>Kalender kontenmu <span class="sparkle">✦</span></h2>
+          <p class="results-subtitle" id="results-summary"></p>
+        </div>
+        <button class="secondary-button" id="regenerate" type="button">↻ <span>Buat ulang</span></button>
+      </div>
+      <div class="content-list" id="content-list"></div>
+      <div class="bottom-actions">
+        <p>Sudah punya rencana? Saatnya mulai eksekusi.</p>
+        <button class="outline-button" id="copy-all" type="button">▣ Salin semua ide</button>
+      </div>
+    </section>
+  </main>
+
+  <footer><span class="footer-mark">✳</span> KontenKu <span class="footer-separator">·</span> Bikin konsisten jadi lebih mudah.</footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
